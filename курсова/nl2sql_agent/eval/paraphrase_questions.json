@@ -1,0 +1,202 @@
+[
+  {
+    "id": "T03p",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": true,
+    "question": "Який обсяг у кредитах ЄКТС у дисципліни з методів та систем штучного інтелекту?",
+    "gold_sql": "SELECT credits FROM disciplines WHERE name = 'Методи та системи штучного інтелекту'",
+    "original_id": "T03",
+    "gold_rows": 1
+  },
+  {
+    "id": "T05p",
+    "difficulty": "easy",
+    "type": "агрегація",
+    "value_linking": true,
+    "question": "Скільки викладачів мають звання майор?",
+    "gold_sql": "SELECT COUNT(*) FROM teachers WHERE military_rank = 'майор'",
+    "original_id": "T05",
+    "gold_rows": 1
+  },
+  {
+    "id": "T06p",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Яка чисельність курсантів 243 навчальної групи?",
+    "gold_sql": "SELECT students_count FROM study_groups WHERE number = '243'",
+    "original_id": "T06",
+    "gold_rows": 1
+  },
+  {
+    "id": "T10p",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Назви цивільних викладачів, тобто тих, у кого немає військового звання.",
+    "gold_sql": "SELECT full_name FROM teachers WHERE military_rank IS NULL",
+    "original_id": "T10",
+    "gold_rows": 12
+  },
+  {
+    "id": "T13p",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Перелічи дисципліни, за які відповідає 22 кафедра.",
+    "gold_sql": "SELECT ds.name FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id WHERE d.number = 22",
+    "original_id": "T13",
+    "gold_rows": 12
+  },
+  {
+    "id": "T15p",
+    "difficulty": "medium",
+    "type": "фільтр",
+    "value_linking": true,
+    "question": "Які викладачі є докторами технічних наук?",
+    "gold_sql": "SELECT full_name FROM teachers WHERE academic_degree = 'доктор технічних наук'",
+    "original_id": "T15",
+    "gold_rows": 4
+  },
+  {
+    "id": "T16p",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "За якою кафедрою закріплено дисципліну комп'ютерні мережі?",
+    "gold_sql": "SELECT d.name FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id WHERE ds.name = 'Комп''ютерні мережі'",
+    "original_id": "T16",
+    "gold_rows": 1
+  },
+  {
+    "id": "T19p",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": false,
+    "question": "Скільки кредитів разом мають вибіркові дисципліни кафедри номер 22?",
+    "gold_sql": "SELECT SUM(ds.credits) FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id WHERE d.number = 22 AND ds.is_elective = 1",
+    "original_id": "T19",
+    "gold_rows": 1
+  },
+  {
+    "id": "T21p",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Підкажи, до якої кафедри належить викладач Литвиненко.",
+    "gold_sql": "SELECT d.name FROM teachers t JOIN departments d ON d.department_id = t.department_id WHERE t.full_name LIKE 'Литвиненко%'",
+    "original_id": "T21",
+    "gold_rows": 1
+  },
+  {
+    "id": "T22p",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Яка кількість викладачів у званні підполковника на факультеті інформаційних технологій?",
+    "gold_sql": "SELECT COUNT(*) FROM teachers t JOIN departments d ON d.department_id = t.department_id JOIN faculties f ON f.faculty_id = d.faculty_id WHERE t.military_rank = 'підполковник' AND f.name = 'Факультет інформаційних технологій'",
+    "original_id": "T22",
+    "gold_rows": 1
+  },
+  {
+    "id": "T23p",
+    "difficulty": "medium",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "У яких дисциплін лекційних годин більше, ніж годин практичних занять?",
+    "gold_sql": "SELECT name FROM disciplines WHERE hours_lectures > hours_practice",
+    "original_id": "T23",
+    "gold_rows": 5
+  },
+  {
+    "id": "T29p",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Хто є лектором з методів та систем штучного інтелекту в 243 групі?",
+    "gold_sql": "SELECT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE d.name = 'Методи та системи штучного інтелекту' AND g.number = '243' AND ta.role = 'лектор'",
+    "original_id": "T29",
+    "gold_rows": 1
+  },
+  {
+    "id": "T30p",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": false,
+    "question": "Перелічи предмети, які в поточному 2026/2027 навчальному році вивчає 243 група.",
+    "gold_sql": "SELECT DISTINCT d.name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE g.number = '243'",
+    "original_id": "T30",
+    "gold_rows": 8
+  },
+  {
+    "id": "T31p",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Що треба вивчити перед курсом «Методи та системи штучного інтелекту»?",
+    "gold_sql": "SELECT p.name FROM prerequisites pr JOIN disciplines d ON d.discipline_id = pr.discipline_id JOIN disciplines p ON p.discipline_id = pr.prerequisite_id WHERE d.name = 'Методи та системи штучного інтелекту'",
+    "original_id": "T31",
+    "gold_rows": 3
+  },
+  {
+    "id": "T32p",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Для яких дисциплін машинне навчання є передумовою?",
+    "gold_sql": "SELECT d.name FROM prerequisites pr JOIN disciplines d ON d.discipline_id = pr.discipline_id JOIN disciplines p ON p.discipline_id = pr.prerequisite_id WHERE p.name = 'Машинне навчання'",
+    "original_id": "T32",
+    "gold_rows": 4
+  },
+  {
+    "id": "T34p",
+    "difficulty": "hard",
+    "type": "вкладений",
+    "value_linking": false,
+    "question": "Назви кафедри, у яких немає вибіркових дисциплін.",
+    "gold_sql": "SELECT name FROM departments WHERE department_id NOT IN (SELECT department_id FROM disciplines WHERE is_elective = 1)",
+    "original_id": "T34",
+    "gold_rows": 3
+  },
+  {
+    "id": "T36p",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": false,
+    "question": "Яка кількість різних викладачів веде заняття у 241 групі?",
+    "gold_sql": "SELECT COUNT(DISTINCT ta.teacher_id) FROM teaching_assignments ta JOIN study_groups g ON g.group_id = ta.group_id WHERE g.number = '241'",
+    "original_id": "T36",
+    "gold_rows": 1
+  },
+  {
+    "id": "T37p",
+    "difficulty": "hard",
+    "type": "вкладений",
+    "value_linking": false,
+    "question": "Які дисципліни шостого семестру можна вивчати без жодних передумов?",
+    "gold_sql": "SELECT name FROM disciplines WHERE semester = 6 AND discipline_id NOT IN (SELECT discipline_id FROM prerequisites)",
+    "original_id": "T37",
+    "gold_rows": 1
+  },
+  {
+    "id": "T38p",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Хто з підполковників веде заняття в групі 243?",
+    "gold_sql": "SELECT DISTINCT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE g.number = '243' AND t.military_rank = 'підполковник'",
+    "original_id": "T38",
+    "gold_rows": 2
+  },
+  {
+    "id": "T40p",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Хто веде практичні заняття з комп'ютерного зору у 241 групі?",
+    "gold_sql": "SELECT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE d.name = 'Комп''ютерний зір' AND g.number = '241' AND ta.role = 'практичні заняття'",
+    "original_id": "T40",
+    "gold_rows": 1
+  }
+]

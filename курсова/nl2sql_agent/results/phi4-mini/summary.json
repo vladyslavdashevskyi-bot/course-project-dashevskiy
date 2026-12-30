@@ -1,0 +1,281 @@
+{
+  "by_run": {
+    "test/baseline": {
+      "set": "test",
+      "method": "baseline",
+      "n": 40,
+      "ex": 23,
+      "ex_rate": 0.575,
+      "ex_ci95": [
+        0.42194800436059987,
+        0.7149083147518411
+      ],
+      "strict": 21,
+      "strict_rate": 0.525,
+      "valid_sql": 35,
+      "valid_rate": 0.875,
+      "mean_llm_calls": 1.0,
+      "mean_latency_s": 4.3765,
+      "median_latency_s": 4.29,
+      "mean_prompt_tokens": 1132.475,
+      "mean_completion_tokens": 37.35,
+      "by_difficulty": {
+        "easy": {
+          "n": 12,
+          "ex": 9
+        },
+        "medium": {
+          "n": 16,
+          "ex": 9
+        },
+        "hard": {
+          "n": 12,
+          "ex": 5
+        }
+      },
+      "by_value_linking": {
+        "True": {
+          "n": 15,
+          "ex": 8
+        },
+        "False": {
+          "n": 25,
+          "ex": 15
+        }
+      },
+      "status": {
+        "ok": 35,
+        "sql_error": 5
+      },
+      "failures": {
+        "правильно": 23,
+        "SQL з помилкою виконання": 5,
+        "ті самі к-сть рядків, інші значення": 4,
+        "інша кількість рядків": 6,
+        "порожній результат": 2
+      },
+      "tool_use": {},
+      "recovered_after_sql_error": 0
+    },
+    "test/agent": {
+      "set": "test",
+      "method": "agent",
+      "n": 40,
+      "ex": 21,
+      "ex_rate": 0.525,
+      "ex_ci95": [
+        0.37497106853929735,
+        0.6706477044981831
+      ],
+      "strict": 15,
+      "strict_rate": 0.375,
+      "valid_sql": 35,
+      "valid_rate": 0.875,
+      "mean_llm_calls": 3.8,
+      "mean_latency_s": 98.87049999999999,
+      "median_latency_s": 16.235,
+      "mean_prompt_tokens": 7580.55,
+      "mean_completion_tokens": 320.575,
+      "by_difficulty": {
+        "easy": {
+          "n": 12,
+          "ex": 10
+        },
+        "medium": {
+          "n": 16,
+          "ex": 8
+        },
+        "hard": {
+          "n": 12,
+          "ex": 3
+        }
+      },
+      "by_value_linking": {
+        "True": {
+          "n": 15,
+          "ex": 5
+        },
+        "False": {
+          "n": 25,
+          "ex": 16
+        }
+      },
+      "status": {
+        "ok": 33,
+        "max_steps": 7
+      },
+      "failures": {
+        "правильно": 21,
+        "ті самі к-сть рядків, інші значення": 7,
+        "інша кількість рядків": 5,
+        "порожній результат": 2,
+        "SQL з помилкою виконання": 4,
+        "немає SQL у відповіді": 1
+      },
+      "tool_use": {
+        "run_sql": 90,
+        "search_value": 25,
+        "describe_table": 4
+      },
+      "recovered_after_sql_error": 2
+    },
+    "paraphrase/baseline": {
+      "set": "paraphrase",
+      "method": "baseline",
+      "n": 20,
+      "ex": 10,
+      "ex_rate": 0.5,
+      "ex_ci95": [
+        0.2992949144298199,
+        0.7007050855701801
+      ],
+      "strict": 9,
+      "strict_rate": 0.45,
+      "valid_sql": 18,
+      "valid_rate": 0.9,
+      "mean_llm_calls": 1.0,
+      "mean_latency_s": 4.4565,
+      "median_latency_s": 4.275,
+      "mean_prompt_tokens": 1132.9,
+      "mean_completion_tokens": 43.0,
+      "by_difficulty": {
+        "easy": {
+          "n": 4,
+          "ex": 4
+        },
+        "medium": {
+          "n": 7,
+          "ex": 4
+        },
+        "hard": {
+          "n": 9,
+          "ex": 2
+        }
+      },
+      "by_value_linking": {
+        "True": {
+          "n": 12,
+          "ex": 4
+        },
+        "False": {
+          "n": 8,
+          "ex": 6
+        }
+      },
+      "status": {
+        "ok": 18,
+        "sql_error": 2
+      },
+      "failures": {
+        "правильно": 10,
+        "SQL з помилкою виконання": 2,
+        "порожній результат": 4,
+        "ті самі к-сть рядків, інші значення": 1,
+        "інша кількість рядків": 3
+      },
+      "tool_use": {},
+      "recovered_after_sql_error": 0
+    },
+    "paraphrase/agent": {
+      "set": "paraphrase",
+      "method": "agent",
+      "n": 20,
+      "ex": 8,
+      "ex_rate": 0.4,
+      "ex_ci95": [
+        0.21880396741419272,
+        0.613422057684794
+      ],
+      "strict": 7,
+      "strict_rate": 0.35,
+      "valid_sql": 19,
+      "valid_rate": 0.95,
+      "mean_llm_calls": 4.1,
+      "mean_latency_s": 27.1735,
+      "median_latency_s": 22.855,
+      "mean_prompt_tokens": 8064.3,
+      "mean_completion_tokens": 325.55,
+      "by_difficulty": {
+        "easy": {
+          "n": 4,
+          "ex": 4
+        },
+        "medium": {
+          "n": 7,
+          "ex": 3
+        },
+        "hard": {
+          "n": 9,
+          "ex": 1
+        }
+      },
+      "by_value_linking": {
+        "True": {
+          "n": 12,
+          "ex": 5
+        },
+        "False": {
+          "n": 8,
+          "ex": 3
+        }
+      },
+      "status": {
+        "ok": 17,
+        "max_steps": 3
+      },
+      "failures": {
+        "правильно": 8,
+        "порожній результат": 1,
+        "ті самі к-сть рядків, інші значення": 4,
+        "інша кількість рядків": 6,
+        "SQL з помилкою виконання": 1
+      },
+      "tool_use": {
+        "search_value": 17,
+        "run_sql": 46,
+        "describe_table": 2
+      },
+      "recovered_after_sql_error": 3
+    }
+  },
+  "paired": {
+    "test": {
+      "n": 40,
+      "both_correct": 16,
+      "both_wrong": 12,
+      "only_baseline": [
+        "T09",
+        "T15",
+        "T17",
+        "T19",
+        "T32",
+        "T33",
+        "T36"
+      ],
+      "only_agent": [
+        "T04",
+        "T12",
+        "T18",
+        "T20",
+        "T37"
+      ],
+      "mcnemar_p": 0.7744140625
+    },
+    "paraphrase": {
+      "n": 20,
+      "both_correct": 6,
+      "both_wrong": 8,
+      "only_baseline": [
+        "T13p",
+        "T19p",
+        "T36p",
+        "T37p"
+      ],
+      "only_agent": [
+        "T21p",
+        "T29p"
+      ],
+      "mcnemar_p": 0.6875
+    }
+  }
+}

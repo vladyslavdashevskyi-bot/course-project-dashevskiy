@@ -1,0 +1,362 @@
+[
+  {
+    "id": "T01",
+    "difficulty": "easy",
+    "type": "агрегація",
+    "value_linking": false,
+    "question": "Скільки всього викладачів працює в навчальному закладі?",
+    "gold_sql": "SELECT COUNT(*) FROM teachers",
+    "gold_rows": 1
+  },
+  {
+    "id": "T02",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Перелічи дисципліни 4-го семестру, з яких складається екзамен.",
+    "gold_sql": "SELECT name FROM disciplines WHERE semester = 4 AND control_form = 'екзамен'",
+    "gold_rows": 3
+  },
+  {
+    "id": "T03",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": true,
+    "question": "Скільки кредитів ЄКТС має дисципліна «Методи та системи штучного інтелекту»?",
+    "gold_sql": "SELECT credits FROM disciplines WHERE name = 'Методи та системи штучного інтелекту'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T04",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Які дисципліни передбачають виконання курсової роботи?",
+    "gold_sql": "SELECT name FROM disciplines WHERE has_course_work = 1",
+    "gold_rows": 7
+  },
+  {
+    "id": "T05",
+    "difficulty": "easy",
+    "type": "агрегація",
+    "value_linking": true,
+    "question": "Скільки майорів серед викладачів?",
+    "gold_sql": "SELECT COUNT(*) FROM teachers WHERE military_rank = 'майор'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T06",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Скільки курсантів навчається в групі 243?",
+    "gold_sql": "SELECT students_count FROM study_groups WHERE number = '243'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T07",
+    "difficulty": "easy",
+    "type": "агрегація",
+    "value_linking": false,
+    "question": "Скільки дисциплін мають форму контролю «екзамен»?",
+    "gold_sql": "SELECT COUNT(*) FROM disciplines WHERE control_form = 'екзамен'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T08",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Перелічи вибіркові дисципліни 7-го семестру.",
+    "gold_sql": "SELECT name FROM disciplines WHERE is_elective = 1 AND semester = 7",
+    "gold_rows": 4
+  },
+  {
+    "id": "T09",
+    "difficulty": "easy",
+    "type": "агрегація",
+    "value_linking": false,
+    "question": "Яка середня кількість курсантів у навчальних групах?",
+    "gold_sql": "SELECT AVG(students_count) FROM study_groups",
+    "gold_rows": 1
+  },
+  {
+    "id": "T10",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Які викладачі не мають військового звання?",
+    "gold_sql": "SELECT full_name FROM teachers WHERE military_rank IS NULL",
+    "gold_rows": 12
+  },
+  {
+    "id": "T11",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": true,
+    "question": "Скільки годин лекцій передбачено з дисципліни «Бази даних»?",
+    "gold_sql": "SELECT hours_lectures FROM disciplines WHERE name = 'Бази даних'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T12",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Які навчальні групи навчаються на третьому курсі?",
+    "gold_sql": "SELECT number FROM study_groups WHERE course = 3",
+    "gold_rows": 4
+  },
+  {
+    "id": "T13",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Які дисципліни забезпечує кафедра комп'ютерних наук та інтелектуальних технологій?",
+    "gold_sql": "SELECT ds.name FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id WHERE d.number = 22",
+    "gold_rows": 12
+  },
+  {
+    "id": "T14",
+    "difficulty": "medium",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Скільки викладачів працює на кожній кафедрі? Виведи номер кафедри і кількість.",
+    "gold_sql": "SELECT d.number, COUNT(*) FROM teachers t JOIN departments d ON d.department_id = t.department_id GROUP BY d.number",
+    "gold_rows": 8
+  },
+  {
+    "id": "T15",
+    "difficulty": "medium",
+    "type": "фільтр",
+    "value_linking": true,
+    "question": "Хто з викладачів має науковий ступінь доктора технічних наук?",
+    "gold_sql": "SELECT full_name FROM teachers WHERE academic_degree = 'доктор технічних наук'",
+    "gold_rows": 4
+  },
+  {
+    "id": "T16",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Яка кафедра відповідає за дисципліну «Комп'ютерні мережі»?",
+    "gold_sql": "SELECT d.name FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id WHERE ds.name = 'Комп''ютерні мережі'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T17",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Перелічи номери навчальних груп спеціальності «Кібербезпека та захист інформації».",
+    "gold_sql": "SELECT g.number FROM study_groups g JOIN specialties s ON s.specialty_id = g.specialty_id WHERE s.name = 'Кібербезпека та захист інформації'",
+    "gold_rows": 3
+  },
+  {
+    "id": "T18",
+    "difficulty": "medium",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Скільки дисциплін вивчається в кожному семестрі?",
+    "gold_sql": "SELECT semester, COUNT(*) FROM disciplines GROUP BY semester",
+    "gold_rows": 8
+  },
+  {
+    "id": "T19",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": false,
+    "question": "Яка сумарна кількість кредитів вибіркових дисциплін кафедри № 22?",
+    "gold_sql": "SELECT SUM(ds.credits) FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id WHERE d.number = 22 AND ds.is_elective = 1",
+    "gold_rows": 1
+  },
+  {
+    "id": "T20",
+    "difficulty": "medium",
+    "type": "вкладений",
+    "value_linking": false,
+    "question": "Які дисципліни мають найбільшу кількість кредитів?",
+    "gold_sql": "SELECT name FROM disciplines WHERE credits = (SELECT MAX(credits) FROM disciplines)",
+    "gold_rows": 5
+  },
+  {
+    "id": "T21",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "На якій кафедрі працює Литвиненко?",
+    "gold_sql": "SELECT d.name FROM teachers t JOIN departments d ON d.department_id = t.department_id WHERE t.full_name LIKE 'Литвиненко%'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T22",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Скільки підполковників серед викладачів факультету інформаційних технологій?",
+    "gold_sql": "SELECT COUNT(*) FROM teachers t JOIN departments d ON d.department_id = t.department_id JOIN faculties f ON f.faculty_id = d.faculty_id WHERE t.military_rank = 'підполковник' AND f.name = 'Факультет інформаційних технологій'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T23",
+    "difficulty": "medium",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Для яких дисциплін обсяг лекцій більший за обсяг практичних занять?",
+    "gold_sql": "SELECT name FROM disciplines WHERE hours_lectures > hours_practice",
+    "gold_rows": 5
+  },
+  {
+    "id": "T24",
+    "difficulty": "medium",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Назви спеціальностей, за якими навчається більше двох груп.",
+    "gold_sql": "SELECT s.name FROM specialties s JOIN study_groups g ON g.specialty_id = s.specialty_id GROUP BY s.specialty_id HAVING COUNT(*) > 2",
+    "gold_rows": 2
+  },
+  {
+    "id": "T25",
+    "difficulty": "medium",
+    "type": "агрегація",
+    "value_linking": false,
+    "question": "Яка середня кількість кредитів у дисциплін, що завершуються екзаменом?",
+    "gold_sql": "SELECT AVG(credits) FROM disciplines WHERE control_form = 'екзамен'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T26",
+    "difficulty": "medium",
+    "type": "агрегація",
+    "value_linking": false,
+    "question": "Скільки годин самостійної роботи сумарно передбачено для дисциплін 5-го семестру?",
+    "gold_sql": "SELECT SUM(hours_self) FROM disciplines WHERE semester = 5",
+    "gold_rows": 1
+  },
+  {
+    "id": "T27",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Які викладачі кафедри тактики та загальновійськової підготовки мають військове звання?",
+    "gold_sql": "SELECT t.full_name FROM teachers t JOIN departments d ON d.department_id = t.department_id WHERE d.number = 14 AND t.military_rank IS NOT NULL",
+    "gold_rows": 3
+  },
+  {
+    "id": "T28",
+    "difficulty": "medium",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Скільки дисциплін забезпечує кожен факультет?",
+    "gold_sql": "SELECT f.name, COUNT(*) FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id JOIN faculties f ON f.faculty_id = d.faculty_id GROUP BY f.faculty_id",
+    "gold_rows": 3
+  },
+  {
+    "id": "T29",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Хто читає лекції з дисципліни «Методи та системи штучного інтелекту» для групи 243?",
+    "gold_sql": "SELECT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE d.name = 'Методи та системи штучного інтелекту' AND g.number = '243' AND ta.role = 'лектор'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T30",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": false,
+    "question": "Які дисципліни вивчає група 243 у 2026/2027 навчальному році?",
+    "gold_sql": "SELECT DISTINCT d.name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE g.number = '243'",
+    "gold_rows": 8
+  },
+  {
+    "id": "T31",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Які дисципліни є передумовами для дисципліни «Методи та системи штучного інтелекту»?",
+    "gold_sql": "SELECT p.name FROM prerequisites pr JOIN disciplines d ON d.discipline_id = pr.discipline_id JOIN disciplines p ON p.discipline_id = pr.prerequisite_id WHERE d.name = 'Методи та системи штучного інтелекту'",
+    "gold_rows": 3
+  },
+  {
+    "id": "T32",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Для вивчення яких дисциплін потрібно спершу опанувати машинне навчання?",
+    "gold_sql": "SELECT d.name FROM prerequisites pr JOIN disciplines d ON d.discipline_id = pr.discipline_id JOIN disciplines p ON p.discipline_id = pr.prerequisite_id WHERE p.name = 'Машинне навчання'",
+    "gold_rows": 4
+  },
+  {
+    "id": "T33",
+    "difficulty": "hard",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Який викладач закріплений за найбільшою кількістю різних навчальних груп?",
+    "gold_sql": "SELECT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id GROUP BY t.teacher_id ORDER BY COUNT(DISTINCT ta.group_id) DESC LIMIT 1",
+    "gold_rows": 1
+  },
+  {
+    "id": "T34",
+    "difficulty": "hard",
+    "type": "вкладений",
+    "value_linking": false,
+    "question": "Які кафедри не забезпечують жодної вибіркової дисципліни?",
+    "gold_sql": "SELECT name FROM departments WHERE department_id NOT IN (SELECT department_id FROM disciplines WHERE is_elective = 1)",
+    "gold_rows": 3
+  },
+  {
+    "id": "T35",
+    "difficulty": "hard",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Яка кафедра забезпечує дисципліни з найбільшою сумарною кількістю кредитів?",
+    "gold_sql": "SELECT d.name FROM disciplines ds JOIN departments d ON d.department_id = ds.department_id GROUP BY d.department_id ORDER BY SUM(ds.credits) DESC LIMIT 1",
+    "gold_rows": 1
+  },
+  {
+    "id": "T36",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": false,
+    "question": "Скільки різних викладачів працює з групою 241?",
+    "gold_sql": "SELECT COUNT(DISTINCT ta.teacher_id) FROM teaching_assignments ta JOIN study_groups g ON g.group_id = ta.group_id WHERE g.number = '241'",
+    "gold_rows": 1
+  },
+  {
+    "id": "T37",
+    "difficulty": "hard",
+    "type": "вкладений",
+    "value_linking": false,
+    "question": "Перелічи дисципліни 6-го семестру, які не мають жодної передумови.",
+    "gold_sql": "SELECT name FROM disciplines WHERE semester = 6 AND discipline_id NOT IN (SELECT discipline_id FROM prerequisites)",
+    "gold_rows": 1
+  },
+  {
+    "id": "T38",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Які викладачі у званні підполковника викладають у групі 243?",
+    "gold_sql": "SELECT DISTINCT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE g.number = '243' AND t.military_rank = 'підполковник'",
+    "gold_rows": 2
+  },
+  {
+    "id": "T39",
+    "difficulty": "hard",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Яка середня кількість курсантів у групах кожної спеціальності?",
+    "gold_sql": "SELECT s.name, AVG(g.students_count) FROM study_groups g JOIN specialties s ON s.specialty_id = g.specialty_id GROUP BY s.specialty_id",
+    "gold_rows": 4
+  },
+  {
+    "id": "T40",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Хто проводить практичні заняття з комп'ютерного зору в групі 241?",
+    "gold_sql": "SELECT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE d.name = 'Комп''ютерний зір' AND g.number = '241' AND ta.role = 'практичні заняття'",
+    "gold_rows": 1
+  }
+]

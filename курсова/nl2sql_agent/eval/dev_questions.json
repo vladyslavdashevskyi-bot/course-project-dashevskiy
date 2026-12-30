@@ -1,0 +1,92 @@
+[
+  {
+    "id": "D01",
+    "difficulty": "easy",
+    "type": "агрегація",
+    "value_linking": false,
+    "question": "Скільки дисциплін вивчається у 3-му семестрі?",
+    "gold_sql": "SELECT COUNT(*) FROM disciplines WHERE semester = 3",
+    "gold_rows": 1
+  },
+  {
+    "id": "D02",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Які викладачі працюють на кафедрі іноземних мов?",
+    "gold_sql": "SELECT t.full_name FROM teachers t JOIN departments d ON d.department_id = t.department_id WHERE d.name LIKE '%іноземних мов%'",
+    "gold_rows": 3
+  },
+  {
+    "id": "D03",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Хто проводить практичні заняття з дисципліни «Бази даних» у групі 253?",
+    "gold_sql": "SELECT t.full_name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE d.name = 'Бази даних' AND g.number = '253' AND ta.role = 'практичні заняття'",
+    "gold_rows": 1
+  },
+  {
+    "id": "D04",
+    "difficulty": "easy",
+    "type": "фільтр",
+    "value_linking": false,
+    "question": "Які дисципліни читаються у 8-му семестрі?",
+    "gold_sql": "SELECT name FROM disciplines WHERE semester = 8",
+    "gold_rows": 4
+  },
+  {
+    "id": "D05",
+    "difficulty": "easy",
+    "type": "агрегація",
+    "value_linking": false,
+    "question": "Скільки навчальних груп спеціальності з кодом 122?",
+    "gold_sql": "SELECT COUNT(*) FROM study_groups g JOIN specialties s ON s.specialty_id = g.specialty_id WHERE s.code = '122'",
+    "gold_rows": 1
+  },
+  {
+    "id": "D06",
+    "difficulty": "medium",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Хто є начальником кафедри кібербезпеки та захисту інформації?",
+    "gold_sql": "SELECT t.full_name FROM teachers t JOIN departments d ON d.department_id = t.department_id WHERE d.number = 21 AND t.position = 'начальник кафедри'",
+    "gold_rows": 1
+  },
+  {
+    "id": "D07",
+    "difficulty": "medium",
+    "type": "групування",
+    "value_linking": false,
+    "question": "Скільки викладачів має кожне військове звання?",
+    "gold_sql": "SELECT military_rank, COUNT(*) FROM teachers WHERE military_rank IS NOT NULL GROUP BY military_rank",
+    "gold_rows": 5
+  },
+  {
+    "id": "D08",
+    "difficulty": "medium",
+    "type": "фільтр",
+    "value_linking": true,
+    "question": "Які дисципліни мають диференційований залік?",
+    "gold_sql": "SELECT name FROM disciplines WHERE control_form = 'диференційований залік'",
+    "gold_rows": 5
+  },
+  {
+    "id": "D09",
+    "difficulty": "hard",
+    "type": "з'єднання",
+    "value_linking": true,
+    "question": "Які дисципліни читає Ткаченко?",
+    "gold_sql": "SELECT DISTINCT d.name FROM teaching_assignments ta JOIN teachers t ON t.teacher_id = ta.teacher_id JOIN disciplines d ON d.discipline_id = ta.discipline_id JOIN study_groups g ON g.group_id = ta.group_id WHERE t.full_name LIKE 'Ткаченко%'",
+    "gold_rows": 5
+  },
+  {
+    "id": "D10",
+    "difficulty": "hard",
+    "type": "вкладений",
+    "value_linking": false,
+    "question": "Які дисципліни не є передумовою для жодної іншої дисципліни у 7-му семестрі?",
+    "gold_sql": "SELECT name FROM disciplines WHERE semester = 7 AND discipline_id NOT IN (SELECT prerequisite_id FROM prerequisites)",
+    "gold_rows": 7
+  }
+]
